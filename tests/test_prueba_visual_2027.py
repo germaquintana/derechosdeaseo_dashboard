@@ -32,8 +32,20 @@ class PruebaVisual2027(unittest.TestCase):
         self.assertEqual(n("delta-quotas"),89652)
         self.assertEqual(n("net-b"),n("pa-annual"))
         self.assertEqual(n("net-initial-copy"),n("pb-annual"))
+        self.assertEqual(n("base-a"),n("pb-annual"))
+        self.assertEqual(n("a-direct"),1711406568)
+        self.assertEqual(n("a-tgr"),342336293)
+        self.assertEqual(n("base-a")-n("a-direct")-n("a-tgr"),n("pa-annual"))
+        self.assertEqual(n("net-initial-copy")-n("b-direct")-n("b-tgr"),n("net-b"))
+        self.assertFalse(page.locator("#pc-resultados").is_visible())
+        self.assertFalse(page.locator("#a-round").is_visible())
+        self.assertFalse(page.locator("#b-round").is_visible())
         page.locator("#pc-beneficio").evaluate("(e)=>{e.value=0;e.dispatchEvent(new Event('input'))}")
         self.assertEqual(n("net-down"),342336293)
+        self.assertEqual(n("b-direct"),0)
+        self.assertEqual(n("b-tgr"),342336293)
+        self.assertEqual(n("net-initial-copy")-n("b-direct")-n("b-tgr"),n("net-b"))
+        self.assertEqual(n("pa-annual"),2019472579)
         self.assertEqual(n("pb-annual"),4073215440)
         page.locator("#pc-tgr").evaluate("(e)=>{e.value=0;e.dispatchEvent(new Event('input'))}")
         self.assertEqual(n("net-down"),0)
@@ -50,6 +62,24 @@ class PruebaVisual2027(unittest.TestCase):
         self.assertEqual(page.locator("#pc-grupos tr").count(),6)
         self.assertEqual(page.locator("#pc-resultados tr").count(),12)
         self.assertFalse(errors)
+        page.close()
+
+    def test_ledger_rounding_and_summary(self):
+        page=self.browser.new_page(viewport={"width":1366,"height":850})
+        page.set_content(PAGE)
+        def value(id):
+            return int("".join(c for c in page.locator("#"+id).inner_text() if c.isdigit()) or "0")
+        def adjustment(id):
+            s=page.locator("#"+id).inner_text()
+            return (-1 if s.startswith("−") else 1)*value(id) if page.locator("#"+id).is_visible() else 0
+        page.locator("summary").first.click()
+        for tariff in ("1.23","0.37","1.99"):
+            page.locator("#pc-tarifa").fill(tariff)
+            for coverage in (0,17,63,100):
+                page.locator("#pc-beneficio").evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input'))}",coverage)
+                page.locator("#pc-tgr").evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input'))}",100-coverage)
+                self.assertEqual(value("base-a")-value("a-direct")-value("a-tgr")+adjustment("a-round"),value("pa-annual"))
+                self.assertEqual(value("net-initial-copy")-value("b-direct")-value("b-tgr")+adjustment("b-round"),value("net-b"))
         page.close()
 
     def test_responsive_and_public_scope(self):
