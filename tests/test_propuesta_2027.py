@@ -44,13 +44,36 @@ class ComportamientoNavegador(unittest.TestCase):
         errors=[]
         page.on("pageerror",lambda exc: errors.append(str(exc)))
         page.set_content(PAGE)
-        self.assertEqual(page.locator("main section.section").count(),6)
+        self.assertEqual(page.locator("main section.section").count(),7)
         self.assertEqual(page.locator("[data-perspective]").count(),3)
         page.locator('[data-perspective="municipio"]').click()
         self.assertIn("expediente trazable",page.locator("#perspective-heading").inner_text())
         page.locator('[data-perspective="control"]').click()
         self.assertEqual(page.locator('[data-perspective="control"]').get_attribute("aria-pressed"),"true")
         self.assertIn("calidad del dato",page.locator("#perspective-heading").inner_text())
+        self.assertFalse(errors)
+        page.close()
+
+    def test_proyeccion_cargos_y_cobertura(self):
+        page=self.browser.new_page(viewport={"width":1366,"height":850})
+        errors=[]
+        page.on("pageerror",lambda exc: errors.append(str(exc)))
+        page.set_content(PAGE)
+        self.assertEqual(page.locator('a[href="#proyeccion-cargos"]').count(),1)
+        self.assertEqual(page.locator('#pc-resultados tr').count(),6)
+        def digits(selector):
+            return int(''.join(c for c in page.locator(selector).inner_text() if c.isdigit()))
+        self.assertEqual(digits('#pc-resultados tr:nth-child(2) td:nth-child(3)'),14292)
+        self.assertEqual(digits('#pc-resultados tr:nth-child(3) td:nth-child(3)'),1309601257)
+        page.locator('#pc-beneficio').evaluate("(e) => {e.value=0;e.dispatchEvent(new Event('input'))}")
+        self.assertEqual(digits('#pc-resultados tr:nth-child(2) td:nth-child(3)'),32969)
+        self.assertEqual(digits('#pc-resultados tr:nth-child(4) td:nth-child(3)'),1711406568)
+        self.assertEqual(digits('#pc-resultados tr:nth-child(5) td:nth-child(3)'),513421970)
+        page.locator('#pc-base').select_option('original')
+        self.assertEqual(digits('#pc-resultados tr:nth-child(4) td:nth-child(3)'),1714247153)
+        page.locator('#pc-beneficio').evaluate("(e) => {e.value=100;e.dispatchEvent(new Event('input'))}")
+        self.assertEqual(digits('#pc-resultados tr:nth-child(2) td:nth-child(3)'),14261)
+        self.assertEqual(digits('#pc-resultados tr:nth-child(4) td:nth-child(3)'),0)
         self.assertFalse(errors)
         page.close()
 
