@@ -128,6 +128,7 @@
       if(mUnit==="roles"||periodScale==="anio"){drawObservation();return;}
       $("ce39-moro-legend").innerHTML=originalLegend;
       $("ce39-moro-name").closest(".ce39-moro-detail").hidden=false;
+      $("ce39-moro-status").textContent="12 semestres · cruces técnicos, no exenciones aplicadas ni deuda exigible certificada";
     }
     const rows=$("ce39-moro-rows"),max=Math.max(1,...debt.map(r=>mUnit==="folios"?r.folios:r.saldo_clp));
     rows.replaceChildren();
@@ -218,7 +219,9 @@
         return {periodo:x.periodo,roles:v.roles_prediales_identificados,folios:v.folios,principal:v.saldo_listado_clp,parcial:v.calidad_roles==="PARCIAL_UNA_CLAVE_VACIA"};
       });
       if(ids.size!==12)throw Error("Períodos repetidos");
-      originalLegend=$("ce39-moro-legend").innerHTML;
+      const oldLegend=$("ce39-moro-legend");
+      legend(oldLegend,[["Potencial exención municipal (revisar)","#148878"],["Potencial exención por avalúo (revisar)","#d69b38"],["Resto sin indicio en filtro aplicado / por revisar","#9baeb9"]]);
+      originalLegend=oldLegend.innerHTML;
       const buttons=$("ce39-moro-clp").parentElement;
       buttons.style.flexWrap="wrap";
       const roleButton=node("button","","Roles");roleButton.id="ce39-moro-roles";roleButton.type="button";roleButton.setAttribute("aria-pressed","false");
@@ -232,6 +235,128 @@
       $("ce39-moro-clp").textContent="Principal $";
       drawMoro();window.__ce39ObservationReady=true;
     }catch(e){console.warn("Morosidad roles:",e.message);window.__ce39ObservationReady=false;}
+  }
+  // Agregados técnicos, no nóminas ni autorizaciones de comunicación.
+  // Fuente: DA11 cartera por fecha/grupo, DA12 corregido, CE18, CE19, CE36B.
+  // Para grupos BD exclusivos, max por vencimiento es una cota inferior de roles distintos;
+  // cuando las cotas agotan el universo, el conteo es exacto para esa clasificación técnica.
+  const roleReviewBySemester={
+  "2021-S1": {
+    "a": 1638,
+    "b": 4952,
+    "p": 0,
+    "partial": false,
+    "reference": false,
+    "note": "Grupos BD históricos excluyentes por ROL. Máximo por grupo en una fecha; si las sumas no alcanzan el total, se conserva el residuo sin asignar. Incluye filtro de avalúo y RSH canal TGR en A."
+  },
+  "2021-S2": {
+    "a": 1647,
+    "b": 5000,
+    "p": 0,
+    "partial": false,
+    "reference": true,
+    "note": "Grupos BD históricos excluyentes por ROL. Máximo por grupo en una fecha; si las sumas no alcanzan el total, se conserva el residuo sin asignar. Incluye filtro de avalúo y RSH canal TGR en A."
+  },
+  "2022-S1": {
+    "a": 3076,
+    "b": 7377,
+    "p": 0,
+    "partial": false,
+    "reference": false,
+    "note": "Grupos BD históricos excluyentes por ROL. Máximo por grupo en una fecha; si las sumas no alcanzan el total, se conserva el residuo sin asignar. Incluye filtro de avalúo y RSH canal TGR en A."
+  },
+  "2022-S2": {
+    "a": 2180,
+    "b": 7071,
+    "p": 0,
+    "partial": false,
+    "reference": true,
+    "note": "Grupos BD históricos excluyentes por ROL. Máximo por grupo en una fecha; si las sumas no alcanzan el total, se conserva el residuo sin asignar. Incluye filtro de avalúo y RSH canal TGR en A."
+  },
+  "2023-S1": {
+    "a": 2755,
+    "b": 3731,
+    "p": 0,
+    "partial": false,
+    "reference": false,
+    "note": "Grupos BD históricos excluyentes por ROL. Máximo por grupo en una fecha; si las sumas no alcanzan el total, se conserva el residuo sin asignar. Incluye filtro de avalúo y RSH canal TGR en A."
+  },
+  "2023-S2": {
+    "a": 2762,
+    "b": 3773,
+    "p": 3,
+    "partial": true,
+    "reference": false,
+    "note": "Grupos BD históricos excluyentes por ROL. Máximo por grupo en una fecha; si las sumas no alcanzan el total, se conserva el residuo sin asignar. Incluye filtro de avalúo y RSH canal TGR en A."
+  },
+  "2024-S1": {
+    "a": 2883,
+    "b": 3921,
+    "p": 76,
+    "partial": true,
+    "reference": false,
+    "note": "Grupos BD históricos excluyentes por ROL. Máximo por grupo en una fecha; si las sumas no alcanzan el total, se conserva el residuo sin asignar. Incluye filtro de avalúo y RSH canal TGR en A."
+  },
+  "2024-S2": {
+    "a": 2958,
+    "b": 4088,
+    "p": 2,
+    "partial": true,
+    "reference": false,
+    "note": "Grupos BD históricos excluyentes por ROL. Máximo por grupo en una fecha; si las sumas no alcanzan el total, se conserva el residuo sin asignar. Incluye filtro de avalúo y RSH canal TGR en A."
+  },
+  "2025-S1": {
+    "a": 4135,
+    "b": 4211,
+    "p": 119,
+    "partial": false,
+    "reference": false,
+    "note": "DA12 corregido: BD5N + BD9N; BD8N sin coincidencia técnica. Canal BD4N pendiente de separar por RSH."
+  },
+  "2025-S2": {
+    "a": 1614,
+    "b": 5680,
+    "p": 850,
+    "partial": false,
+    "reference": false,
+    "note": "CE18: 1.614 roles con coincidencia por RUT (69 con dirección asociada a otra persona, revisar); 850 solo por dirección pendientes; 5.680 sin coincidencia RSH. Un folio sin ROL no entra al conteo."
+  },
+  "2026-S1": {
+    "a": 1426,
+    "b": 12289,
+    "p": 0,
+    "partial": false,
+    "reference": false,
+    "note": "CE19: partición BD original por ROL; no reejecución RSH persona. B provisional, pendiente contrastar las nóminas y hallazgos M05 antes de comunicaciones."
+  },
+  "2026-S2": {
+    "a": 1053,
+    "b": 0,
+    "p": 10662,
+    "partial": true,
+    "reference": false,
+    "note": "CE36B: coincidencia documental Res. 941, una cuota por ROL en el corte. Resto no equivale a ausencia de RSH; faltan integrar otras nóminas y deduplicar alertas."
+  }
+};
+  const roleReviewLabels=["A · Potencial exención no aplicada (revisar)","B · Sin coincidencia técnica en el cruce evaluado","P · Pendiente de revisión o consolidación"];
+  const roleReviewColors=["#148878","#3074c5","#9baeb9"];
+  function roleReview(x){
+    if(periodScale==="semestre"){
+      const v=roleReviewBySemester[x.periodo];
+      return v&&v.a+v.b+v.p===x.roles?v:null;
+    }
+    if(!ints(x.roles))return null;
+    const sem=observation.filter(r=>r.periodo.startsWith(x.periodo+"-"));
+    const s=sem.map(r=>roleReviewBySemester[r.periodo]);
+    if(s.length!==2||s.some(v=>!v))return null;
+    // A prevalece si hay indicio en cualquier semestre. B exige no caer en A/P
+    // en ninguno de los semestres donde aparece. Sin intersección nominal,
+    // solo se muestran mínimos matemáticos; el resto sigue pendiente.
+    const a=Math.max(...s.map(v=>v.a));
+    const b=Math.max(0,x.roles-sem.reduce((n,r,i)=>n+r.roles-s[i].b,0));
+    if(a+b>x.roles)return null;
+    return {a,b,p:x.roles-a-b,partial:true,reference:s.some(v=>v.reference),
+      note:"Vista anual: mínimos matemáticos de A y B a partir de los semestres, no conteos definitivos por grupo. Gris = roles pendientes de asignación anual. No sumar roles de S1/S2; falta cruzar su unión nominal con precedencia A > P > B."};
   }
   function observationRows(){
     if(periodScale==="semestre")return observation;
@@ -250,19 +375,32 @@
   function drawObservation(){
     const rows=$("ce39-moro-rows"),records=observationRows(),key=mUnit==="roles"?"roles":mUnit==="folios"?"folios":"principal";
     const isMoney=key==="principal",max=Math.max(1,...records.map(x=>x[key]??0)),sel=periodScale==="anio"?chosenYear:chosen;
-    legend($("ce39-moro-legend"),[[key==="roles"?"ROL prediales distintos identificados":isMoney?"Principal listado (CLP)":"Folios de cartera","#3074c5"]]);
+    legend($("ce39-moro-legend"),key==="roles"?roleReviewLabels.map((n,i)=>[n+(periodScale==="anio"&&i<2?" · mínimo":""),roleReviewColors[i]]):[[isMoney?"Principal listado (CLP)":"Folios de cartera","#3074c5"]]);
     $("ce39-moro-name").closest(".ce39-moro-detail").hidden=true;
     rows.replaceChildren();
     for(const x of records){
       const val=x[key],row=node("button","ce39-row");row.type="button";row.dataset.period=x.periodo;
       row.setAttribute("aria-pressed",String(sel===x.periodo));row.setAttribute("aria-label",x.periodo+": "+(isMoney?clp(val):format(val))+(key==="roles"&&x.parcial?" (parcial)":""));
       const track=node("span","ce39-track"),bars=node("span","ce39-bars");
-      if(val!==null){bars.style.width=(100*val/max).toFixed(3)+"%";const seg=node("i","ce39-seg");seg.style.background="#3074c5";seg.style.flexGrow="1";bars.appendChild(seg);}
+      if(val!==null){
+        bars.style.width=(100*val/max).toFixed(3)+"%";
+        const group=key==="roles"?roleReview(x):null;
+        const parts=key==="roles"?(group?[group.a,group.b,group.p]:[0,0,val]):[val];
+        parts.forEach((n,i)=>{
+          if(!n)return;
+          const seg=node("i","ce39-seg");
+          seg.style.background=key==="roles"?roleReviewColors[i]:"#3074c5";seg.style.flexGrow=String(n);
+          seg.title=key==="roles"?roleReviewLabels[i]+": "+format(n)+(group?.reference?" · fuente referencial S1":"")+(group?.partial&&i<2?" · mínimo técnico":""):isMoney?clp(n):format(n);
+          bars.appendChild(seg);
+        });
+      }
       track.appendChild(bars);row.append(node("span","ce39-row-year",x.periodo),track,node("span","ce39-row-num",isMoney?mm(val):format(val)+(key==="roles"&&x.parcial?"*":"")));
       row.onclick=()=>{if(periodScale==="anio"){chosenYear=x.periodo;}else{chosen=x.periodo;}drawObservation();};
       rows.appendChild(row);
     }
     drawObservationDetail();
+    if(key==="roles")$("ce39-moro-status").textContent=periodScale==="anio"?"Roles únicos anuales · A/B son mínimos de clasificación; gris pendiente de consolidar · no es nómina de comunicación":"Roles únicos por semestre · A/B técnicos; gris pendiente · seleccionar período para ver fuente, calidad y criterio de comunicación";
+    else $("ce39-moro-status").textContent="Cartera listada al 28-10-2026 · no equivale a deuda exigible";
   }
   function drawObservationDetail(){
     const root=$("ce39-observation-detail"),records=observationRows();
@@ -274,6 +412,17 @@
       const card=node("div");card.append(node("small","",label),node("strong","",value));cards.appendChild(card);
     }
     root.appendChild(cards);
+    const review=roleReview(p);
+    if(review){
+      const reviewCards=node("div","ce39-detail-values");reviewCards.style.marginTop="10px";
+      [review.a,review.b,review.p].forEach((v,i)=>{
+        const card=node("div");card.style.borderTop="3px solid "+roleReviewColors[i];
+        card.append(node("small","",roleReviewLabels[i]),node("strong","",(review.partial&&i<2?(v===0?"S/I":"≥ "+format(v)):format(v))));reviewCards.appendChild(card);
+      });
+      root.appendChild(reviewCards);
+      root.appendChild(node("p","ce39-subtle",review.note+(review.reference?" Fuente S1 reutilizada como referencia, no acredita vigencia de S2.":"")));
+      root.appendChild(node("p","ce39-subtle","Comunicación propuesta a DAF: A · invitar a actualizar antecedentes y revisar eventual exención. B · invitar a regularizar deuda previa validación de exigibilidad. P · revisión interna antes de contactar. Las cifras son técnicas y no habilitan envíos ni bajas automáticas."));
+    }
     root.appendChild(node("p","ce39-subtle",periodScale==="anio"?(p.roles===null?"Roles anuales sin agregado compatible; S/I no equivale a cero.":"Conteo anual de ROL únicos del consolidado municipal 10-12-2026, conciliado con folios y principal del mismo corte. No sumar roles entre años."+(p.parcial?" *2025 incluye un folio sin ROL identificado.":"")):p.parcial?"*2025-S2: 8.144 ROL identificados; una clave sin ROL en la fuente.":"Cada rol se cuenta una vez dentro del semestre; no equivale a personas ni a roles con cuatro cuotas morosas."));
     root.appendChild(node("p","ce39-subtle","Corte 28-10-2026 · 26 ventanas de vencimiento de 2021–2026. El saldo listado de este extracto corresponde al principal; faltan agregados de recargos. No es deuda exigible certificada."));
     const source=node("a","","Fuente agregada de los roles y cartera");source.href="../data/morosidad_cobertura_12_periodos_v1.json";root.appendChild(source);
