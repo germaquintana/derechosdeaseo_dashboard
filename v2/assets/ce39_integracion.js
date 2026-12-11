@@ -22,6 +22,7 @@
   const colors=["#69b8af","#2b8091","#2365a4","#8958b7","#cb9144"];
   const keys=["filtro_avaluo_225utm","rsh_candidato","municipal_potencial","tgr_rsh_candidato_exencion","tgr_resto_sin_marca_rsh"];
   let padr=[],debt=[],sMode="composicion",mUnit="folios",chosen="2026-S2";
+  let observation=[],periodScale="semestre",chosenYear="2026",originalLegend="";
 
   const measures={
    composicion: r=>r.rol_total,
@@ -123,6 +124,11 @@
   }
 
   function drawMoro(){
+    if(observation.length){
+      if(mUnit==="roles"||periodScale==="anio"){drawObservation();return;}
+      $("ce39-moro-legend").innerHTML=originalLegend;
+      $("ce39-moro-name").closest(".ce39-moro-detail").hidden=false;
+    }
     const rows=$("ce39-moro-rows"),max=Math.max(1,...debt.map(r=>mUnit==="folios"?r.folios:r.saldo_clp));
     rows.replaceChildren();
     for(const p of debt){
@@ -149,6 +155,7 @@
       rows.appendChild(row);
     }
     drawMoroDetail();
+    if(observation.length)drawObservationDetail();
   }
 
   function drawMoroDetail(){
@@ -187,9 +194,82 @@
      drawSeries();drawAccum();drawMoro();
      $("ce39-moro-status").textContent="12/12 semestres con segmentación técnica · 0/12 con cierre jurídico-contable";
      window.__ce39Ready=true;
+     installMorosityObservation();
   }).catch(showError);
   function setMUnit(){
     $("ce39-moro-folios").setAttribute("aria-pressed",String(mUnit==="folios"));
     $("ce39-moro-clp").setAttribute("aria-pressed",String(mUnit==="saldo"));
+    if($("ce39-moro-roles"))$("ce39-moro-roles").setAttribute("aria-pressed",String(mUnit==="roles"));
+  }
+
+  // Lectura de cartera agregada ya publicada; no hay ROL individual ni suma de roles entre semestres.
+  async function installMorosityObservation(){
+    try{
+      const response=await fetch("../data/morosidad_cobertura_12_periodos_v1.json",{cache:"no-store"});
+      if(!response.ok)throw Error("Fuente agregada no disponible");
+      const j=await response.json();
+      if(j.corte_cartera!=="2026-10-28"||!Array.isArray(j.periodos)||j.periodos.length!==12)throw Error("Corte incompatible");
+      const ids=new Set();
+      const records=j.periodos.map(x=>{
+        const d=debt.find(y=>y.periodo===x.periodo),v=x.cartera;
+        if(!d||ids.has(x.periodo)||!v||!ints(v.roles_prediales_identificados)||v.roles_prediales_identificados>v.folios||
+           v.folios!==d.folios||v.saldo_listado_clp!==d.saldo_clp)throw Error("No cuadra "+x.periodo);
+        ids.add(x.periodo);
+        return {periodo:x.periodo,roles:v.roles_prediales_identificados,folios:v.folios,principal:v.saldo_listado_clp,parcial:v.calidad_roles==="PARCIAL_UNA_CLAVE_VACIA"};
+      });
+      if(ids.size!==12)throw Error("Períodos repetidos");
+      originalLegend=$("ce39-moro-legend").innerHTML;
+      const buttons=$("ce39-moro-clp").parentElement;
+      buttons.style.flexWrap="wrap";
+      const roleButton=node("button","","Roles");roleButton.id="ce39-moro-roles";roleButton.type="button";roleButton.setAttribute("aria-pressed","false");
+      roleButton.onclick=()=>{mUnit="roles";setMUnit();drawMoro();};buttons.appendChild(roleButton);
+      const scope=node("select");scope.id="ce39-moro-scale";scope.setAttribute("aria-label","Agrupación temporal");scope.style.cssText="padding:7px;border:1px solid #c5d6e2;border-radius:6px;background:white;color:#29455e";
+      for(const [value,label] of [["semestre","Semestre"],["anio","Año"]]){const opt=node("option","",label);opt.value=value;scope.appendChild(opt);}
+      scope.onchange=()=>{periodScale=scope.value;chosenYear=chosen.slice(0,4);drawMoro();};buttons.appendChild(scope);
+      const detail=node("div","ce39-moro-detail");detail.id="ce39-observation-detail";detail.setAttribute("aria-live","polite");
+      $("ce39-moro-name").closest(".ce39-moro-detail").after(detail);
+      observation=records;
+      $("ce39-moro-clp").textContent="Principal $";
+      drawMoro();window.__ce39ObservationReady=true;
+    }catch(e){console.warn("Morosidad roles:",e.message);window.__ce39ObservationReady=false;}
+  }
+  function observationRows(){
+    if(periodScale==="semestre")return observation;
+    const years=[...new Set(observation.map(x=>x.periodo.slice(0,4)))];
+    return years.map(year=>{
+      const rows=observation.filter(x=>x.periodo.startsWith(year+"-"));
+      return {periodo:year,roles:null,folios:rows.reduce((a,x)=>a+x.folios,0),principal:rows.reduce((a,x)=>a+x.principal,0),parcial:false};
+    });
+  }
+  function drawObservation(){
+    const rows=$("ce39-moro-rows"),records=observationRows(),key=mUnit==="roles"?"roles":mUnit==="folios"?"folios":"principal";
+    const isMoney=key==="principal",max=Math.max(1,...records.map(x=>x[key]??0)),sel=periodScale==="anio"?chosenYear:chosen;
+    legend($("ce39-moro-legend"),[[key==="roles"?"ROL prediales distintos identificados":isMoney?"Principal listado (CLP)":"Folios de cartera","#3074c5"]]);
+    $("ce39-moro-name").closest(".ce39-moro-detail").hidden=true;
+    rows.replaceChildren();
+    for(const x of records){
+      const val=x[key],row=node("button","ce39-row");row.type="button";row.dataset.period=x.periodo;
+      row.setAttribute("aria-pressed",String(sel===x.periodo));row.setAttribute("aria-label",x.periodo+": "+(isMoney?clp(val):format(val))+(key==="roles"&&x.parcial?" (parcial)":""));
+      const track=node("span","ce39-track"),bars=node("span","ce39-bars");
+      if(val!==null){bars.style.width=(100*val/max).toFixed(3)+"%";const seg=node("i","ce39-seg");seg.style.background="#3074c5";seg.style.flexGrow="1";bars.appendChild(seg);}
+      track.appendChild(bars);row.append(node("span","ce39-row-year",x.periodo),track,node("span","ce39-row-num",isMoney?mm(val):format(val)+(key==="roles"&&x.parcial?"*":"")));
+      row.onclick=()=>{if(periodScale==="anio"){chosenYear=x.periodo;}else{chosen=x.periodo;}drawObservation();};
+      rows.appendChild(row);
+    }
+    drawObservationDetail();
+  }
+  function drawObservationDetail(){
+    const root=$("ce39-observation-detail"),records=observationRows();
+    const p=records.find(x=>x.periodo===(periodScale==="anio"?chosenYear:chosen))||records.at(-1);
+    if(!root||!p)return;
+    root.replaceChildren(node("h4","",p.periodo+" · composición de la cartera"));
+    const cards=node("div","ce39-detail-values");
+    for(const [label,value] of [["ROL prediales identificados",format(p.roles)+(p.parcial?"*":"")],["Folios de cuotas",format(p.folios)],["Principal listado",clp(p.principal)],["Reajustes", "S/I"],["Intereses penales","S/I"],["Multas","S/I"],["Total con recargos","S/I"]]){
+      const card=node("div");card.append(node("small","",label),node("strong","",value));cards.appendChild(card);
+    }
+    root.appendChild(cards);
+    root.appendChild(node("p","ce39-subtle",periodScale==="anio"?"Los roles anuales requieren deduplicar S1 y S2 por ROL. No se suman los conteos semestrales; S/I = dato no acreditado.":p.parcial?"*2025-S2: 8.144 ROL identificados; una clave sin ROL en la fuente.":"Cada rol se cuenta una vez dentro del semestre; no equivale a personas ni a roles con cuatro cuotas morosas."));
+    root.appendChild(node("p","ce39-subtle","Corte 28-10-2026 · 26 ventanas de vencimiento de 2021–2026. El saldo listado de este extracto corresponde al principal; faltan agregados de recargos y deduplicación anual. No es deuda exigible certificada."));
+    const source=node("a","","Fuente agregada de los roles y cartera");source.href="../data/morosidad_cobertura_12_periodos_v1.json";root.appendChild(source);
   }
 })();
