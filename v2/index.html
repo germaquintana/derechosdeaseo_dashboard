@@ -6,11 +6,11 @@
   <title>Observatorio de Derechos de Aseo · Recoleta</title>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/app.js" defer></script>
-  <link rel="stylesheet" href="assets/cartera_exenciones.css">
-  <link rel="stylesheet" href="assets/deuda_depurada.css">
-  <script src="assets/cartera_exenciones.js" defer></script>
-  <script src="assets/morosidad_diagnosticos_ce10.js" defer></script>
-  <script src="assets/deuda_depurada.js" defer></script>
+  
+  
+  
+  
+  
   <link rel="stylesheet" href="assets/ce39_integracion.css">
   <script src="assets/ce39_integracion.js" defer></script>
 <link rel="stylesheet" href="assets/referencias.css?v=1">
@@ -90,8 +90,8 @@
       <section id="view-clasificacion" class="view" aria-labelledby="title-clasificacion"><div class="section-title"><div><div class="eyebrow ink">03 / PADRÓN Y BENEFICIOS</div><h2 id="title-clasificacion" data-reference="DA/P03">Clasificación técnica del padrón</h2></div></div><div class="cards"><article class="panel"><div class="panel-header"><div><span class="mini-label">ESQUEMA DE FORMACIÓN</span><h3>De BD1 a las cinco categorías</h3><p>Subdivisión técnica del padrón del período activo; no son resoluciones de exención.</p></div></div><div class="flowtop"><div class="rootbox"><small>UNIVERSO BASE · BD1</small><b id="flowRoot">— ROL</b></div><div class="connector-down"></div></div><div id="flowGroups" class="flowgrid"></div><div class="flow-sub"><span>Subtotal BD4N</span><strong id="flowTgr">—</strong><small>BD4N_RSH + BD4N_RESTO; no se suma nuevamente al total</small></div></article></div><div class="cards"><article class="panel"><div class="panel-header"><div><span class="mini-label">TABLA EXPLICATIVA</span><h3>Categorías, cantidades y criterios de lectura</h3></div></div><div class="table-scroll"><table><thead><tr><th>Descripción ciudadana</th><th>Código</th><th>ROL</th><th>% BD1</th><th>Qué NO demuestra</th></tr></thead><tbody id="groupTable"></tbody></table></div></article></div></section>
       <section id="view-cartera" class="view" aria-labelledby="ce39-moro-heading"><section class="ce39-block" id="ce39-morosidad" aria-labelledby="ce39-moro-heading" style="margin-bottom:22px">
   <div class="ce39-moro-head">
-    <div><div class="ce39-no">01 / MOROSIDAD · BARRAS APILADAS 2021–2026</div><h3 id="ce39-moro-heading" data-reference="DA/P04/S01">Cartera morosa y regularización</h3>
-      <p>Corte 28/10/2026 · 190.838 cuotas · $2.832.929.422 de principal listado. Selecciona una métrica y un período para consultar su composición.</p></div>
+    <div><div class="ce39-no">2021–2026 · CORTE 28/10/2026</div><h3 id="ce39-moro-heading" data-reference="DA/P04/S01">Morosidad</h3>
+      <p>190.838 cuotas · $2.832.929.422 de principal</p></div>
     <div class="ce39-moro-buttons" aria-label="Unidad de las barras apiladas">
       <button id="ce39-moro-folios" type="button" aria-pressed="true">Folios</button>
       <button id="ce39-moro-clp" type="button" aria-pressed="false">Monto $</button>
@@ -115,177 +115,10 @@
     </div>
     <p class="ce39-subtle" id="ce39-moro-note" style="margin-top:12px">No confundir criterios técnicos con actos y bajas contables.</p>
   </div>
-  <p class="ce39-subtle" style="margin-top:14px;margin-bottom:0">Clasificación técnica para orientar la regularización; no certifica exención ni exigibilidad. <button type="button" data-go="calidad" style="border:0;background:none;color:#176176;text-decoration:underline;cursor:pointer;padding:0;font:inherit">Consultar antecedentes en Calidad y auditoría</button>.</p>
+  <p class="ce39-subtle" style="margin-top:8px;margin-bottom:0">Potencial exención ≠ beneficio aprobado. Recargos no consolidados.</p>
 </section>
 </section>
-      <section id="view-calidad" class="view" aria-labelledby="title-calidad"><div class="section-title"><div><div class="eyebrow ink">05 / TRAZABILIDAD</div><h2 id="title-calidad" data-reference="DA/P05">Calidad de datos y controles</h2></div></div><div class="cards"><article class="panel"><div class="panel-header"><div><span class="mini-label">MATRIZ DE CONTROL</span><h3>Estado por semestre</h3><p>Selecciona una celda para consultar las restricciones documentales correspondientes.</p></div></div><div id="qualityMatrix" class="quality-matrix"></div><div id="qualityDetail" class="quality-detail"></div></article></div><div class="cards"><article class="panel"><div class="panel-header"><div><span class="mini-label">AUDITORÍA ESTRUCTURADA</span><h3>Tabla de todos los períodos</h3></div><div class="table-tools"><label for="sortBy">Ordenar</label><select id="sortBy"><option value="periodo">Período</option><option value="rol">ROL totales</option><option value="folios">Folios</option><option value="saldo">Saldo listado</option></select></div></div><div class="table-scroll"><table><thead><tr><th>Período</th><th>BD1</th><th>BD5N</th><th>BD9N</th><th>BD8N</th><th>BD4N_RSH</th><th>BD4N_RESTO</th><th>TGR subtotal</th><th>Folios</th><th>Saldo MM$ (mil millones)</th><th>Fuente</th></tr></thead><tbody id="fullTable"></tbody></table></div></article></div><details id="morosidad-archivo-tecnico" class="ce39-archive"><summary>Antecedentes técnicos de Morosidad · análisis histórico y conciliación</summary><div class="ce39-archive-content"><p class="ce39-subtle">Archivo de trabajo: conserva los análisis de 2026, comparadores, tablas de control y exportaciones agregadas de versiones anteriores. Los criterios y cortes pueden diferir de la vista principal; consultar solo para auditoría, no como nómina de comunicación.</p>
-<div class="section-title"><div><div class="eyebrow ink">04 / MOROSIDAD</div><h2 id="title-cartera" data-reference="DA/P04">Morosidad</h2></div><span class="status-pill warning">Sin conciliación contable completa</span></div><style>
-#p04-u02{margin:0 0 22px;scroll-margin-top:20px}
-#p04-u02 .u02-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}
-#p04-u02 .u02-card{border:1px solid #dce6eb;border-radius:10px;padding:16px;min-width:0;background:#f8fbfc}
-#p04-u02 h4{font-size:15px;color:#25465e;margin:0 0 9px;line-height:1.35}
-#p04-u02 h5{font-size:12px;margin:13px 0 6px;color:#385970;font-weight:800}
-#p04-u02 .u02-row{display:grid;grid-template-columns:minmax(75px,1.05fr) minmax(35px,1.6fr) minmax(60px,auto);gap:8px;align-items:center;margin:5px 0;font-size:11px}
-#p04-u02 .u02-row strong{text-align:right;color:#1d3850;white-space:nowrap;font-variant-numeric:tabular-nums}
-#p04-u02 .u02-label{color:#4d687b;line-height:1.3}
-#p04-u02 .u02-track{height:15px;background:#e5edf1;border-radius:4px;overflow:hidden}
-#p04-u02 .u02-track span{display:block;height:100%;border-radius:4px;min-width:1px}
-#p04-u02 .u02-meta{font-size:11px;color:#4e6e80;margin:6px 0 12px}
-#p04-u02 .u02-rule{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#eaf5f2;border:1px solid #d1e7e0;border-radius:9px;padding:13px 15px;color:#22584f;margin-top:12px;font-size:12px;line-height:1.55}
-#p04-u02 .u02-rule strong{font-size:18px;letter-spacing:-.02em}
-#p04-u02 .u02-bridge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
-#p04-u02 .u02-step{padding:11px;border:1px solid #d9e4e9;background:#fff;border-radius:7px;min-width:0}
-#p04-u02 .u02-step span{font-size:11px;display:block;color:#526d7e}
-#p04-u02 .u02-step strong{font-size:21px;color:#1d3850;display:block;font-variant-numeric:tabular-nums}
-#p04-u02 .u02-step:last-child{background:#e9f5f2;border-color:#bcded4}
-#p04-u02 .u02-caption{font-size:11px;line-height:1.55;color:#506d80;margin:10px 0 0}
-#p04-u02 .u02-focus{font-weight:700;color:#245b65}
-@media(max-width:850px){#p04-u02 .u02-grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:400px){#p04-u02{padding:13px}#p04-u02 .u02-card{padding:11px}#p04-u02 .u02-row{gap:5px;grid-template-columns:minmax(68px,1fr) minmax(25px,1fr) auto}}
-</style>
-<section id="p04-u02" class="ce39-block" aria-labelledby="p04-u02-title" data-source-sha="073768ed97082e9acec2b6826c42bd13b7e28017">
-  <div class="ce39-no">04 / MOROSIDAD · ANÁLISIS ESTRUCTURAL 2026</div>
-  <h3 id="p04-u02-title" data-reference="DA/P04/S03">¿Por qué aumentan los folios morosos en 2026?</h3>
-  <p>Comparación de cartera registrada al 28/10/2026. Los valores representan obligaciones listadas y roles prediales distintos por semestre, no personas únicas ni deuda exigible certificada.</p>
-  <div class="u02-rule"><strong>4 cuotas iguales al año = 2 por semestre</strong><span>Por cada rol afecto. La emisión efectiva, las exenciones y el calendario requieren verificación por obligación.</span></div>
-  <div class="u02-grid">
-    <div class="u02-card" role="group" aria-label="Gráfico roles y folios observados"><h4>1. Roles y folios en cartera</h4><div class="ce39-legend"><span class="ce39-key"><i class="ce39-dot" style="background:#148878"></i>Roles distintos</span><span class="ce39-key"><i class="ce39-dot" style="background:#2365a4"></i>Folios listados</span></div><div class="u02-group"><h5>2025-S1</h5><div class="u02-row"><span class="u02-label">Roles</span><div class="u02-track" aria-hidden="true"><span style="width:30.860%;background:#148878"></span></div><strong>8.465</strong></div><div class="u02-row"><span class="u02-label">Folios</span><div class="u02-track" aria-hidden="true"><span style="width:61.579%;background:#2365a4"></span></div><strong>16.891</strong></div><p class="u02-meta">1,995 folios por rol</p></div><div class="u02-group"><h5>2026-S1</h5><div class="u02-row"><span class="u02-label">Roles</span><div class="u02-track" aria-hidden="true"><span style="width:50.000%;background:#148878"></span></div><strong>13.715</strong></div><div class="u02-row"><span class="u02-label">Folios</span><div class="u02-track" aria-hidden="true"><span style="width:95.264%;background:#2365a4"></span></div><strong>26.131</strong></div><p class="u02-meta">1,905 folios por rol</p></div><div class="u02-group"><h5>2026-S2</h5><div class="u02-row"><span class="u02-label">Roles</span><div class="u02-track" aria-hidden="true"><span style="width:42.709%;background:#148878"></span></div><strong>11.715</strong></div><div class="u02-row"><span class="u02-label">Folios</span><div class="u02-track" aria-hidden="true"><span style="width:42.709%;background:#2365a4"></span></div><strong>11.715</strong></div><p class="u02-meta">1,000 folios por rol</p></div><p class="u02-caption u02-focus">2026-S1: +5.250 roles (+62,0%) y +9.240 folios (+54,7%). Menor intensidad promedio por rol.</p></div>
-    <div class="u02-card" role="group" aria-label="Gráfico folios y referencia dos cuotas"><h4>2. Folios frente a dos cuotas por rol</h4><div class="u02-group"><h5>2025-S1</h5><div class="u02-row"><span class="u02-label">Referencia 2×ROL</span><div class="u02-track" aria-hidden="true"><span style="width:61.721%;background:#a7b9c3"></span></div><strong>16.930</strong></div><div class="u02-row"><span class="u02-label">Folios listados</span><div class="u02-track" aria-hidden="true"><span style="width:61.579%;background:#2365a4"></span></div><strong>16.891</strong></div><p class="u02-meta"><b>99,8%</b> de la referencia · 16.891 / 16.930</p></div><div class="u02-group"><h5>2026-S1</h5><div class="u02-row"><span class="u02-label">Referencia 2×ROL</span><div class="u02-track" aria-hidden="true"><span style="width:100.000%;background:#a7b9c3"></span></div><strong>27.430</strong></div><div class="u02-row"><span class="u02-label">Folios listados</span><div class="u02-track" aria-hidden="true"><span style="width:95.264%;background:#2365a4"></span></div><strong>26.131</strong></div><p class="u02-meta"><b>95,3%</b> de la referencia · 26.131 / 27.430</p></div><div class="u02-group"><h5>2026-S2</h5><div class="u02-row"><span class="u02-label">Referencia 2×ROL</span><div class="u02-track" aria-hidden="true"><span style="width:85.417%;background:#a7b9c3"></span></div><strong>23.430</strong></div><div class="u02-row"><span class="u02-label">Folios listados</span><div class="u02-track" aria-hidden="true"><span style="width:42.709%;background:#2365a4"></span></div><strong>11.715</strong></div><p class="u02-meta"><b>50,0%</b> de la referencia · 11.715 / 23.430</p></div><p class="u02-caption">La referencia 2×ROL considera solo roles presentes en cartera. No es el total emitido ni una tasa de mora o pago. 2026-S2 tiene una sola cohorte observada; el 50% no implica pago de la segunda cuota.</p></div>
-    <div class="u02-card" role="group" aria-label="Gráfico vencimientos 2026 primer semestre"><h4>3. Vencimientos observados · 2026-S1</h4><div class="u02-row"><span class="u02-label">30 abril</span><div class="u02-track" aria-hidden="true"><span style="width:0.088%;background:#2365a4"></span></div><strong>12 (0,05%)</strong></div><p class="u02-meta">Saldo listado: $207.626</p><div class="u02-row"><span class="u02-label">31 mayo</span><div class="u02-track" aria-hidden="true"><span style="width:100.000%;background:#d69b38"></span></div><strong>13.592 (52,0%)</strong></div><p class="u02-meta">Saldo listado: $234.630.065</p><div class="u02-row"><span class="u02-label">30 junio</span><div class="u02-track" aria-hidden="true"><span style="width:92.165%;background:#2365a4"></span></div><strong>12.527 (47,9%)</strong></div><p class="u02-meta">Saldo listado: $216.245.440</p><div class="ce39-note"><b>26.131 folios · $451.083.131</b><br>12.405 roles coinciden en mayo y junio. Mayo concentra 52,0% de los folios; falta acreditar su asignación formal de cuota. No demuestra doble cobro.</div></div>
-    <div class="u02-card" role="group" aria-label="Descomposición aritmética del aumento"><h4>4. ¿Qué explica aritméticamente la diferencia?</h4><div class="u02-bridge"><div class="u02-step"><span>2025-S1 · base observada</span><strong>16.891</strong></div><div class="u02-step"><span>Más roles (intensidad 2025 fija)</span><strong>+10.476</strong></div><div class="u02-step"><span>Menos folios por rol (intensidad)</span><strong>−1.236</strong></div><div class="u02-step"><span>2026-S1 · total observado</span><strong>26.131</strong></div></div><div class="u02-row"><span class="u02-label">2025-S1</span><div class="u02-track" aria-hidden="true"><span style="width:64.640%;background:#91b8d1"></span></div><strong>16.891</strong></div><div class="u02-row"><span class="u02-label">2026-S1</span><div class="u02-track" aria-hidden="true"><span style="width:100.000%;background:#2365a4"></span></div><strong>26.131</strong></div><p class="u02-caption u02-focus">Aumento neto: +9.240 folios. Predomina el efecto de más roles en cartera.</p><p class="u02-caption">F = roles × folios/rol; primero cambia el número de roles, después la intensidad. Efectos redondeados al folio. No identifica causalidad ni comportamiento de pago; se requiere emisión, vencimiento y movimientos conciliados.</p></div>
-  </div>
-  <p class="u02-caption">Fuentes: <a href="../data/morosidad_cobertura_12_periodos_v1.json">cartera agregada de 12 semestres</a>, <a href="../data/morosidad_diagnosticos_origen_ce10_v1.json">diagnóstico CE10</a> y DA05 (cohortes abril, mayo y junio). Corte común, no igual antigüedad. Sin cambios en la clasificación de exenciones ni en saldos.</p>
-</section>
-<div class="da-audit-panel" aria-labelledby="da-audit-roles">
-  <div class="section-title da-audit-heading">
-    <div><div class="eyebrow ink">04.B / VERIFICACIÓN DE EXENCIONES</div><h3 id="da-audit-roles" data-reference="DA/P04/S04">Auditoría de cuotas potencialmente exentas</h3></div>
-    <span class="status-pill warning">Diagnóstico técnico · no es una orden de descarga</span>
-  </div>
-  <p class="da-intro">Cruce semestral de cartera listada con candidaturas RSH (BD9N), filtro de avalúo ≤225 UTM (BD5N) y marca RSH del canal TGR (BD4N_RSH). <strong>Una coincidencia no acredita que la cuota se haya emitido incorrectamente.</strong> El criterio legal de 225 UTM exige vivienda o unidad habitacional y validación del período. El canal TGR se presenta por separado: no es objeto directo de descarga SMC.</p>
-  <div class="da-audit-controls">
-    <label>Año<select id="da-audit-year"><option value="todos">Todos los años</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></label>
-    <label>Condición / canal<select id="da-audit-type"><option value="smc">BD9N + BD5N · cartera municipal</option><option value="rsh">BD9N · RSH candidato</option><option value="avaluo">BD5N · filtro avalúo</option><option value="tgr">BD4N_RSH · canal TGR</option></select></label>
-    <label>Estado de fuente<select id="da-audit-state"><option value="todos">Todos los estados</option><option value="propia">Clasificación del semestre</option><option value="recalculada">Recruce corregido</option><option value="referencial">S1 reutilizado como referencia S2</option><option value="sincruce">Sin cruce individual</option></select></label>
-    <label>Semestre<select id="da-audit-period"><option value="todos">Todos los semestres</option></select></label>
-  </div>
-  <section class="da-net-panel" id="da-net-panel" aria-labelledby="da-net-title">
-    <div class="da-net-head"><span class="mini-label">LECTURA CENTRAL / DEUDA Y EXENCIONES</span>
-      <h3 id="da-net-title" data-reference="DA/P04/S05">Deuda morosa registrada frente a deuda depurada</h3>
-      <p>Este módulo integra 12 semestres de saldos y ROL prediales distintos extraídos de la cartera, junto con coincidencias técnicas y hallazgos focales de los expedientes de 2025-S2 y 2026 que requieren estudio. La deuda corregida se informará solo cuando exista conciliación por cuota y movimientos SMC/DAF. Una candidatura RSH no es una exención aprobada; no aparecer en un cruce no demuestra un cobro correcto.</p>
-    </div>
-    <section class="da-net-coverage" aria-label="Cobertura de la consolidación de morosidad">
-      <div class="da-net-coverage-head"><span class="mini-label">AVANCE DOCUMENTAL · COBERTURA SEGÚN FILTROS</span><h4>Qué tenemos y qué falta validar</h4>
-        <p>El conteo de ROL prediales por semestre ya está recuperado. El cruce técnico con SII/RSH y el cierre jurídico-contable son tareas diferentes. Los indicadores se refieren a las ventanas del extracto con corte 28-10-2026.</p></div>
-      <div class="da-net-coverage-grid">
-        <div class="da-net-coverage-item"><small>Folios y saldos de cartera</small><strong id="da-net-cov-cartera">—</strong><span>Extractos semestrales con corte común</span></div>
-        <div class="da-net-coverage-item"><small>Conteos de ROL completos</small><strong id="da-net-cov-roles">—</strong><span id="da-net-cov-roles-note">Verificación de claves faltantes</span></div>
-        <div class="da-net-coverage-item"><small>Cruce técnico SII/RSH disponible</small><strong id="da-net-cov-cross">—</strong><span id="da-net-cov-cross-note">Dos cruces son referenciales</span></div>
-        <div class="da-net-coverage-item"><small>Cierres jurídico-contables acreditados</small><strong id="da-net-cov-legal">—</strong><span id="da-net-cov-legal-note">Pendiente validar actos, cuotas y movimientos</span></div>
-      </div>
-      <p class="da-net-coverage-note">«Completo» para ROL significa conteo de identificadores distintos en el extracto de ese semestre, <strong>no personas únicas ni deuda exigible.</strong> Para 2025-S2 existe una clave vacía: 8.144 ROL identificados y un identificador no resuelto. Los ROL no se suman entre semestres.</p>
-    </section>
-    <p id="da-net-ce08-status" class="da-net-ce08-status" aria-live="polite">CE08 · Esperando resultados de cruce real autorizados; se conserva la clasificación parcial CE06.</p>
-    <div class="da-net-grid" aria-live="polite">
-      <article class="da-net-card"><small>Deuda morosa registrada (saldo listado)</small><strong id="da-net-gross">—</strong><p id="da-net-folios">Folios-período</p></article>
-      <article class="da-net-card"><small>ROL prediales distintos con saldo</small><strong id="da-net-roles">—</strong><p id="da-net-roles-note">Se cuentan por semestre, no son personas únicas.</p></article>
-      <article class="da-net-card"><small>Saldo con coincidencias técnicas de exención</small><strong id="da-net-candidates">—</strong><p id="da-net-candidates-detail">No descontable sin verificar acto y cuota</p></article>
-      <article class="da-net-card da-net-pending"><small>Deuda con cobro correcto acreditado</small><strong id="da-net-correct">S/I</strong><p>No equivale a «sin señal de exención»</p></article>
-      <article class="da-net-card da-net-pending"><small>Deuda morosa después de correcciones acreditadas</small><strong id="da-net-adjusted">S/I · pendiente</strong><p>Requiere movimientos conciliados para cada cuota</p></article>
-    </div>
-    <div class="da-net-comparison"><h4>Comparación de los dos indicadores principales</h4>
-      <div class="da-net-measure"><div class="da-net-measure-head"><strong>Saldo moroso registrado</strong><span>Base observada</span></div><div class="da-net-measure-track"><span id="da-net-gross-bar" class="da-net-gross-bar" role="img"></span></div></div>
-      <div class="da-net-measure"><div class="da-net-measure-head"><strong>Saldo moroso depurado y conciliado</strong><span>Resultado sujeto a acreditación</span></div><div class="da-net-measure-track"><span id="da-net-adjust-bar" class="da-net-adjust-bar da-net-unknown">S/I · no calculable todavía</span></div></div>
-      <p id="da-net-adjust-note" class="da-net-foot">No hay saldo depurado verificable todavía.</p>
-    </div>
-    <article class="da-net-focus" aria-labelledby="da-net-focus-title">
-      <div class="da-net-focus-heading"><span class="mini-label">2026 · PRIMER LOTE DE CONCILIACIÓN</span><h4 id="da-net-focus-title">Revisión focal de cuotas con posible exención</h4><p>Una nómina o acto no equivale a una cuota mal cobrada. Esta vista muestra qué parte ya fue cotejada técnicamente y qué falta validar por obligación.</p></div>
-      <div id="da-net-focal-content" aria-live="polite">Cargando evidencia 2026...</div>
-    </article>
-    <div class="da-net-breakdown"><div class="da-net-breakdown-head"><h4>Composición de los saldos morosos registrados por semestre</h4>
-      <label for="da-net-unit">Ver barras en <select id="da-net-unit"><option value="saldo">Montos CLP</option><option value="folios">Folios del extracto</option></select></label></div>
-      <div class="da-net-legend">
-        <span><i class="da-net-chip candidate" aria-hidden="true"></i>Coincidencia técnica · requiere validar exención</span>
-        <span><i class="da-net-chip other" aria-hidden="true"></i>Sin coincidencia técnica en cruce masivo · NO equivale a cobro correcto</span>
-        <span><i class="da-net-chip focal" aria-hidden="true"></i>Hallazgo focal de nómina/BD provisional · pendiente de validar</span>
-        <span><i class="da-net-chip unknown" aria-hidden="true"></i>Resto sin clasificación masiva comparable</span>
-      </div>
-      <div id="da-net-ce08-legend" class="da-net-legend da-net-ce08-legend" hidden>
-        <span><i class="da-net-chip bd5n" aria-hidden="true"></i>Posible exención por avalúo (BD5N)</span>
-        <span><i class="da-net-chip bd9n" aria-hidden="true"></i>Posible exención municipal RSH (BD9N)</span>
-        <span><i class="da-net-chip bd8n" aria-hidden="true"></i>Cobro municipal (BD8N)</span>
-        <span><i class="da-net-chip bd4n-rsh" aria-hidden="true"></i>Canal TGR con marca RSH (BD4N_RSH)</span>
-        <span><i class="da-net-chip bd4n-resto" aria-hidden="true"></i>Canal TGR sin marca RSH (BD4N_RESTO)</span>
-        <span><i class="da-net-chip unknown" aria-hidden="true"></i>Residuo sin clasificación</span>
-      </div>
-      <div id="da-net-bars" aria-label="Composición técnica de saldos registrados por semestre"></div>
-      <p id="da-net-chart-caption" class="da-net-foot"></p><p id="da-net-scope" class="da-net-foot"></p>
-      <div id="da-net-focal-summary" class="da-net-focal-summary" aria-live="polite" aria-label="Hallazgos recuperados de los tres semestres sin clasificación masiva" hidden></div>
-      <section id="da-net-ce10" class="da-net-ce10" aria-labelledby="da-net-ce10-title">
-        <div class="da-net-ce10-heading"><span class="mini-label">CE10 · EVIDENCIA RECUPERADA / CORTE 28-10-2026</span>
-          <h4 id="da-net-ce10-title">Qué sabemos de los tres períodos todavía sin cruce completo</h4>
-          <p>Desglose real de los expedientes por <strong>criterios distintos</strong>: tarifa (2025-S2), vencimiento (2026-S1) y presencia en lista provisional BD8N (2026-S2). Estos segmentos <strong>no son grupos de exención</strong> y no deben sumarse a los hallazgos focales ni descontarse de la morosidad.</p>
-        </div>
-        <p id="da-net-ce10-status" class="da-net-ce10-status">Cargando controles agregados...</p>
-        <div id="da-net-ce10-cards" class="da-net-ce10-cards" aria-live="polite"></div>
-      </section>
-      <section id="da-net-ce08-detail" class="da-net-ce08-detail" aria-label="Desglose técnico CE08 de períodos revisados" hidden>
-        <h4>Detalle de cinco grupos del cruce autorizado CE08</h4>
-        <p>Importes de cartera asignados técnicamente por grupo, más folios residuales. BD4N corresponde al canal TGR. No equivale a exenciones otorgadas ni a deuda depurada.</p>
-        <div class="da-net-ce08-scroll"><table><thead><tr>
-          <th>Semestre</th><th>Avalúo ≤225 UTM · BD5N</th><th>RSH municipal · BD9N</th>
-          <th>Cobro municipal · BD8N</th><th>TGR marca RSH · BD4N_RSH</th>
-          <th>TGR resto · BD4N_RESTO</th><th>Sin grupo (residuo)</th>
-        </tr></thead><tbody id="da-net-ce08-body"></tbody></table></div>
-      </section>
-    </div>
-    <div class="da-net-actions"><button type="button" id="da-net-export" class="da-net-export">Exportar comparación (CSV agregado)</button></div>
-    <div class="da-net-table-wrap"><table class="da-net-table"><thead><tr>
-      <th>Semestre</th><th>Folios registrados</th><th>ROL distintos identificados</th><th>Morosidad registrada CLP</th>
-      <th>Coincidencias técnicas CLP</th><th>Hallazgos focales CLP (otra metodología)</th><th>Sin coincidencia técnica CLP</th>
-      <th>Sin clasificar CLP</th><th>Cobro correcto acreditado CLP</th>
-      <th>Correcciones conciliadas CLP</th><th>Morosidad depurada CLP</th>
-    </tr></thead><tbody id="da-net-table"><tr><td colspan="11">Cargando comparación...</td></tr></tbody></table></div>
-    <section class="da-net-gaps-panel" aria-labelledby="da-net-gaps-title">
-      <div class="da-net-gaps-heading"><span class="mini-label">CONCILIACIÓN · 12 SEMESTRES</span><h4 id="da-net-gaps-title">Estado y próximo cruce necesario en cada período</h4>
-      <p>Esta tabla explica los campos pendientes del comparador y permite distinguir calidad del ROL, cruce técnico, fundamentación de exenciones y movimientos contables. No asigna cero a resultados sin respaldo.</p></div>
-      <div class="da-net-gaps-scroll"><table class="da-net-gaps-table"><thead><tr><th>Semestre</th><th>ROL prediales del extracto</th><th>Calidad del cruce técnico</th><th>Casos sin grupo técnico</th><th>Causal / acto de exención</th><th>Conciliación contable</th><th>Acción para cerrar brecha</th></tr></thead>
-      <tbody id="da-net-gaps"><tr><td colspan="7">Cargando cobertura...</td></tr></tbody></table></div>
-      <p id="da-net-gaps-note" class="da-net-foot"></p>
-      <p class="da-net-foot">Fuente de los conteos: DA11, extracción agregada de 26 ventanas de vencimiento, con notas de excepción para 2022-S1, 2024-S1/S2 y 2025-S2. <a href="../data/morosidad_cobertura_12_periodos_v1.json" target="_blank" rel="noopener noreferrer">Consultar consolidado y trazabilidad (JSON)</a>.</p>
-    </section>
-    <p class="da-net-foot">El futuro agregado CE08 puede completar hasta cinco grupos por período solo después de revisión y autorización independiente. Mientras no exista ese agregado, las barras siguen con las señales parciales CE06. La composición <strong>no identifica todavía cuotas individualmente acreditadas</strong>: usa folios del extracto al 28-10-2026 y montos agregados. En 2025-S2 y 2026 los segmentos morados son alertas focales que no reemplazan el cruce BD9N/BD5N integral: el resto continúa gris, sin clasificar. «S/I» significa desconocido/no acreditado, jamás cero. Los semestres 2021-S2 y 2022-S2 usan clasificaciones S1 referenciales (*). Las alertas de la cohorte amplia 2026-S1 y TGR no son sumables al grupo técnico SMC ni a las señales focales de otra metodología. Filtros aplicados: año, semestre y calidad de fuente de la sección superior; la selección «Condición / canal» no cambia esta comparación de cartera total.</p>
-    <p id="da-net-error" class="da-net-error" role="alert" hidden></p>
-  </section>
-  <div class="da-audit-kpis" aria-live="polite">
-    <div class="da-audit-kpi"><small>Semestres con clasificación en selección</small><strong id="da-audit-coverage">—</strong><span id="da-audit-coverage-note">Verificando fuentes</span></div>
-    <div class="da-audit-kpi"><small>Folios-período de coincidencia técnica</small><strong id="da-audit-folios">—</strong><span>No equivale a roles únicos ni cuotas indebidas</span></div>
-    <div class="da-audit-kpi"><small>Saldo listado de esas coincidencias</small><strong id="da-audit-balance">—</strong><span>MM$ = mil millones de CLP · no deuda exigible</span></div>
-    <div class="da-audit-kpi da-audit-kpi-caution"><small>Descargas SMC acreditadas</small><strong id="da-audit-confirmed">Sin determinar</strong><span>No existe conciliación de actos y movimientos por cuota</span></div>
-  </div>
-  <article class="panel da-audit-chart-panel">
-    <div class="panel-header"><div><span class="mini-label">EVOLUCIÓN SEMESTRAL · SOLO CLASIFICACIÓN TÉCNICA</span><h3 id="da-audit-chart-label">Folios-período detectados por cruce</h3></div></div>
-    <div class="da-audit-chart-scroll"><div id="da-audit-chart" class="da-audit-bars" role="img" aria-label="Distribución por semestre de folios asociados a coincidencias técnicas"></div></div>
-    <p class="footnote">Los períodos sin cruce se muestran como «S/I», nunca como cero. Los dos semestres clasificados reutilizando la base S1 no demuestran vigencia S2. Los folios pueden representar registros de un mismo rol en cuotas diferentes.</p>
-  </article>
-  <article class="panel da-audit-table-panel">
-    <div class="panel-header"><div><span class="mini-label">MATRIZ DE 12 PERÍODOS</span><h3>Coincidencias por clasificación y canal</h3></div><button class="da-export" id="da-audit-export" type="button">Descargar matriz filtrada (CSV)</button></div>
-    <div class="table-scroll"><table><thead><tr><th>Período</th><th>Estado de fuente</th><th>Folios de cartera</th><th>Saldo listado total (MM$)</th><th>BD9N RSH candidato</th><th>BD5N avalúo</th><th>TGR-RSH (no SMC)</th><th>Subtotal técnico SMC</th><th>Saldo subtotal (MM$)</th></tr></thead><tbody id="da-audit-table"><tr><td colspan="9">Cargando diagnóstico agregado...</td></tr></tbody></table></div>
-    <p class="footnote">Solo se suman grupos excluyentes BD9N + BD5N. El subtotal excluye TGR y alertas focales, y no identifica cuotas aptas para baja. Para 2025-S1 se usa el cruce corregido; otros semestres mantienen su fuente declarada.</p>
-  </article>
-  <article class="panel da-audit-2026-panel">
-    <div class="panel-header"><div><span class="mini-label">2026 · DATOS COMPROBADOS Y BRECHAS</span><h3>Detalle de cartera y evidencia de exenciones, por semestre</h3></div></div>
-    <div class="table-scroll"><table><thead><tr><th>Período</th><th>Folios con saldo</th><th>Saldo listado (CLP)</th><th>ROL BD9N en padrón (no deuda)</th><th>ROL con acto Res. 2628 (no deuda)</th><th>Cotejo focal presente en morosos (rol-cuota)</th><th>Saldo focal con recargos (CLP)</th><th>Estado de conciliación</th></tr></thead><tbody id="da-audit-2026-table"><tr><td colspan="8">Cargando evidencia 2026...</td></tr></tbody></table></div>
-    <p class="footnote">BD9N es una clasificación de ROL del padrón, NO la cantidad de cuotas con deuda. Las 2.526 combinaciones de 2026-S1 son una cohorte focal, con monto que suma saldo, reajustes y multas, y pueden solaparse con otros grupos: no se agregan al saldo general. En 2026-S2, 2.832 ROL figuran en una resolución anual; falta acreditar su carga efectiva en SMC. S/I significa evidencia no disponible, no cero.</p>
-  </article>
-  <article class="panel da-audit-alert-panel"><div class="panel-header"><div><span class="mini-label">REVISIÓN PRIORITARIA</span><h3>Hallazgos focales que no deben sumarse al subtotal</h3></div></div><div id="da-audit-alerts">Cargando hallazgos...</div></article>
-  <article class="panel da-audit-method-panel"><div class="panel-header"><div><span class="mini-label">CONDICIONES PARA CORREGIR EN SMC</span><h3>Puertas previas a cualquier descarga administrativa</h3></div></div><ol><li>Verificar ROL, destino habitacional, UTM y antecedente aplicable al semestre.</li><li>Localizar acto municipal de exención, nómina individual aprobada y vigencia por cuota.</li><li>Conciliar folio, número real de cuota, giro, pagos, abonos, anulaciones y estado de deuda en SMC/DAF/Tesorería.</li><li>Confirmar atribuciones, autorización y procedimiento de ajuste, sin ejecutar modificaciones desde este dashboard.</li><li>Reprocesar y comprobar acuses, trazas de usuario/fecha y saldos resultantes antes de cerrar el caso.</li></ol>
-    <p class="footnote"><a href="../data/cartera_exenciones_auditoria_v1.json" target="_blank" rel="noopener noreferrer">Descargar fuente agregada (JSON)</a> · Corte de cartera 28-10-2026 · Cálculo 16-11-2026. Datos individuales permanecen restringidos.</p>
-  </article>
-  <p id="da-audit-error" class="da-audit-error" hidden role="alert"></p>
-</div>
-  <div class="da-net-history" id="da-net-historical"><div class="da-net-history-head"><div class="mini-label">ANEXO HISTÓRICO · 12 SEMESTRES</div><h3>Serie original de folios y saldos</h3><p>Consulta los indicadores históricos originales, conservados para trazabilidad. La comparación de deuda y exenciones aparece arriba.</p></div><div class="cards two-col"><article class="panel"><div class="panel-header"><div><span class="mini-label">VOLUMEN</span><h3>Folios con saldo por semestre</h3></div></div><div id="folioBars" class="chart-area"></div></article><article class="panel"><div class="panel-header"><div><span class="mini-label">MONTO</span><h3>Saldo listado aproximado (MM$ · mil millones de pesos)</h3></div></div><div id="saldoBars" class="chart-area"></div></article></div><div class="cards two-col"><article class="panel"><div class="panel-header"><div><span class="mini-label">SUMA HISTÓRICA</span><h3>Magnitudes acumuladas</h3></div></div><div class="total-row"><div><small>Folios-período</small><strong id="totalFolios">—</strong></div><div><small>Suma de montos · MM$ (mil millones)</small><strong id="totalSaldos">—</strong></div></div><p class="footnote">La suma de cortes semestrales no representa personas únicas, ingresos cobrados ni deuda exigible en una fecha única.</p></article><article class="panel"><div class="panel-header"><div><span class="mini-label">LECTURA RESPONSABLE</span><h3>Qué podemos y qué no podemos concluir</h3></div></div><div class="okline">✓ Existen folios y saldos asociados a períodos.</div><div class="noline">— No se acredita pago, exigibilidad ni cobro indebido.</div><div class="noline">— Faltan movimientos, abonos, anulaciones y actos por folio.</div><div class="noline">— ROL únicos de cartera solo cuando están verificados.</div></article></div><div class="cards"><article class="panel"><div class="panel-header"><div><span class="mini-label">DETALLE AGREGADO</span><h3>Tabla de cartera</h3></div></div><div class="table-scroll"><table><thead><tr><th>Semestre</th><th>Folios listados</th><th>ROL distintos acreditados</th><th>Saldo listado (MM$ · mil millones)</th><th>Estado de fuente</th></tr></thead><tbody id="carteraTable"></tbody></table></div></article></div>
-</div>
-</div></details>
+      <section id="view-calidad" class="view" aria-labelledby="title-calidad"><div class="section-title"><div><div class="eyebrow ink">05 / TRAZABILIDAD</div><h2 id="title-calidad" data-reference="DA/P05">Calidad de datos y controles</h2></div></div><div class="cards"><article class="panel"><div class="panel-header"><div><span class="mini-label">MATRIZ DE CONTROL</span><h3>Estado por semestre</h3><p>Selecciona una celda para consultar las restricciones documentales correspondientes.</p></div></div><div id="qualityMatrix" class="quality-matrix"></div><div id="qualityDetail" class="quality-detail"></div></article></div><div class="cards"><article class="panel"><div class="panel-header"><div><span class="mini-label">AUDITORÍA ESTRUCTURADA</span><h3>Tabla de todos los períodos</h3></div><div class="table-tools"><label for="sortBy">Ordenar</label><select id="sortBy"><option value="periodo">Período</option><option value="rol">ROL totales</option><option value="folios">Folios</option><option value="saldo">Saldo listado</option></select></div></div><div class="table-scroll"><table><thead><tr><th>Período</th><th>BD1</th><th>BD5N</th><th>BD9N</th><th>BD8N</th><th>BD4N_RSH</th><th>BD4N_RESTO</th><th>TGR subtotal</th><th>Folios</th><th>Saldo MM$ (mil millones)</th><th>Fuente</th></tr></thead><tbody id="fullTable"></tbody></table></div></article></div>
 </section>
       <section id="view-metodologia" class="view" aria-labelledby="title-metodologia"><div class="section-title"><div><div class="eyebrow ink">06 / CÓMO SE CONSTRUYE</div><h2 id="title-metodologia" data-reference="DA/P06">Metodología y reglas de interpretación</h2></div></div><div class="cards"><article class="panel"><div class="panel-header"><div><span class="mini-label">FLUJO GENERAL</span><h3>De las fuentes a los indicadores</h3></div></div><div class="source-grid"><div><b>SII</b><small>Predios y avalúos</small></div><div><b>RSH</b><small>Candidaturas sociales</small></div><div><b>DOM</b><small>Maestro de roles</small></div><div><b>Resoluciones</b><small>Actos y vigencia</small></div><div><b>TGR / Cartera</b><small>Canal y saldos</small></div></div><div class="method-arrow">↓</div><div class="method-steps"><div><small>01</small><b>Normalización</b><span>Versiones y claves</span></div><div><small>02</small><b>Cruce</b><span>Coincidencias</span></div><div><small>03</small><b>Clasificación</b><span>Cinco grupos</span></div><div><small>04</small><b>Control</b><span>Cuadratura y alertas</span></div><div><small>05</small><b>Indicadores</b><span>Agregados</span></div></div></article></div><div class="cards two-col"><article class="panel"><div class="panel-header"><div><span class="mini-label">PUERTAS DE EVIDENCIA</span><h3>De coincidencia técnica a condición jurídica</h3></div></div><div class="gate-flow"><div><b>1. Coincidencia técnica</b><p>Un rol coincide con criterios o fuentes.</p></div><span>↓</span><div><b>2. Respaldo administrativo</b><p>Acto, vigencia, destino y semestre acreditados.</p></div><span>↓</span><div><b>3. Carga y movimientos</b><p>Conciliación de cuenta, pagos y ajustes.</p></div><span>↓</span><div class="last"><b>4. Resultado acreditado</b><p>Solo después de cerrar las verificaciones.</p></div></div></article><article class="panel"><div class="panel-header"><div><span class="mini-label">DICCIONARIO</span><h3>Conceptos que no deben confundirse</h3></div></div><dl class="dictionary"><dt>Posible exención</dt><dd>Candidatura técnica, no beneficio concedido.</dd><dt>Canal TGR</dt><dd>No acredita pago efectivo de derechos de aseo.</dd><dt>Folio con saldo listado</dt><dd>Registro de cartera, no contribuyente único.</dd><dt>Saldo listado</dt><dd>No equivale a deuda exigible certificada.</dd><dt>Sin datos</dt><dd>Información no acreditada; no debe interpretarse como cero.</dd></dl></article></div></section>
       <footer class="footer"><span>Derechos de Aseo · Recoleta · Dashboard exploratorio / no oficial</span><span>Fuente: conjunto público agregado · Sin RUT, nombres, direcciones ni folios individuales</span></footer>
