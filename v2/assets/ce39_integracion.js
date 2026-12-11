@@ -282,20 +282,20 @@
     "note": "Grupos BD históricos excluyentes por ROL. Máximo por grupo en una fecha; si las sumas no alcanzan el total, se conserva el residuo sin asignar. Incluye filtro de avalúo y RSH canal TGR en A."
   },
   "2023-S2": {
-    "a": 2762,
-    "b": 3773,
-    "p": 3,
-    "partial": true,
+    "a": 2763,
+    "b": 3775,
+    "p": 0,
+    "partial": false,
     "reference": false,
-    "note": "Grupos BD históricos excluyentes por ROL. Máximo por grupo en una fecha; si las sumas no alcanzan el total, se conserva el residuo sin asignar. Incluye filtro de avalúo y RSH canal TGR en A."
+    "note": "Recruce efectivo 11-12-2026: CSV individual de cartera y nómina BD4N_RSH; unión de ROL por semestre, marcas de avalúo y carga tarifa cero. 13.055 folios y $181.492.640 conciliados."
   },
   "2024-S1": {
-    "a": 2915,
-    "b": 3921,
-    "p": 44,
-    "partial": true,
+    "a": 2939,
+    "b": 3940,
+    "p": 1,
+    "partial": false,
     "reference": false,
-    "note": "Mínimos técnicos: 2.844 BD9N (resumen de recruce), 3 BD5N (ficha DA02), al menos 68 BD4N_RSH; al menos 3.921 BD8N/BD4N_RESTO. 44 sin asignación exacta: el conteo por vencimiento no permite cerrar la unión de cohortes ordinarias y alternativas. Dos folios fuera SII. No son 44 negativas RSH."
+    "note": "Recruce efectivo 11-12-2026: CSV de cartera, nómina BD4N_RSH, exentos municipales y contribuciones 2024, marcas de carga y avalúo. 13.743 folios y $219.957.037 conciliados. Un ROL fuera SII sin coincidencia documental; requiere identificación antes de clasificar B."
   },
   "2024-S2": {
     "a": 2959,
@@ -303,7 +303,7 @@
     "p": 1,
     "partial": false,
     "reference": false,
-    "note": "DA11: 2.951 BD9N acreditados, mínimo 2 BD5N + 6 BD4N_RSH; mínimo 4.088 BD8N/BD4N_RESTO. Los mínimos agotan el universo de 7.048 roles salvo un ROL fuera SII (dos folios)."
+    "note": "Recruce efectivo 11-12-2026: CSV de cartera, nómina BD4N_RSH, exentos municipales y contribuciones 2024. 14.072 folios y $229.753.544 conciliados. Un ROL fuera SII sin coincidencia documental; requiere identificación."
   },
   "2025-S1": {
     "a": 2523,
@@ -330,12 +330,12 @@
     "note": "CE19: partición BD original por ROL; no reejecución RSH persona. B provisional, pendiente contrastar las nóminas y hallazgos M05 antes de comunicaciones."
   },
   "2026-S2": {
-    "a": 1071,
-    "b": 10636,
-    "p": 8,
-    "partial": true,
+    "a": 1078,
+    "b": 10637,
+    "p": 0,
+    "partial": false,
     "reference": false,
-    "note": "CE36/CE36B: 1.071 roles únicos en unión de nómina Res941 (1.053) y propuesta julio (27, 9 comunes); 10.636 BD8N sin coincidencia con ambas listas ni BD9N corregida. Carga 2628 no coincide con BD8N. Ocho roles restantes de otros grupos necesitan reconciliar alertas y canal; no se asume cobro correcto. Corte 28-10-2026 solo cuota septiembre. Este es un mínimo técnico, no nueva reejecución RSH."
+    "note": "Recruce efectivo 11-12-2026: ZIP BD original con SHA verificado, CSV cartera, Res941, lista julio, carga Res2628, marcas BD9N corregida y tarifa cero Res833. Unión sin duplicados: 11.715 roles/folios, $207.707.569. A y B técnicos, no certificación de exigibilidad."
   }
 };
   const roleReviewLabels=["A · Potencial exención no aplicada (revisar)","B · Sin coincidencia técnica en el cruce evaluado","P · Sin asignación técnica acreditada"];
