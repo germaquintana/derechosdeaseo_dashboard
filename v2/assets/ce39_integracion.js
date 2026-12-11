@@ -314,12 +314,12 @@
     "note": "DA12 corregido: BD5N + BD9N; BD8N sin coincidencia técnica. Canal BD4N pendiente de separar por RSH."
   },
   "2025-S2": {
-    "a": 1614,
+    "a": 2464,
     "b": 5680,
-    "p": 850,
+    "p": 0,
     "partial": false,
     "reference": false,
-    "note": "CE18: 1.614 roles con coincidencia por RUT (69 con dirección asociada a otra persona, revisar); 850 solo por dirección pendientes; 5.680 sin coincidencia RSH. Un folio sin ROL no entra al conteo."
+    "note": "CE18 · criterio de comunicación 11-12-2026: A incluye 1.614 roles con coincidencia por RUT y 850 solo por domicilio. Son indicios de POTENCIAL exención, no aprobación. B: 5.680 sin coincidencia RSH. A: 4.926 folios / $83.994.330; B: 11.334 folios / $193.168.482; un folio sin ROL ($100) se mantiene fuera de la clasificación predial. La serie histórica de folios CE38 conserva su criterio anterior, solo RUT; no comparar sus segmentos como equivalentes a esta campaña."
   },
   "2026-S1": {
     "a": 1426,
