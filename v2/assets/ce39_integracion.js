@@ -290,28 +290,28 @@
     "note": "Grupos BD históricos excluyentes por ROL. Máximo por grupo en una fecha; si las sumas no alcanzan el total, se conserva el residuo sin asignar. Incluye filtro de avalúo y RSH canal TGR en A."
   },
   "2024-S1": {
-    "a": 2883,
+    "a": 2915,
     "b": 3921,
-    "p": 76,
+    "p": 44,
     "partial": true,
     "reference": false,
-    "note": "Grupos BD históricos excluyentes por ROL. Máximo por grupo en una fecha; si las sumas no alcanzan el total, se conserva el residuo sin asignar. Incluye filtro de avalúo y RSH canal TGR en A."
+    "note": "Mínimos técnicos: 2.844 BD9N (resumen de recruce), 3 BD5N (ficha DA02), al menos 68 BD4N_RSH; al menos 3.921 BD8N/BD4N_RESTO. 44 sin asignación exacta: el conteo por vencimiento no permite cerrar la unión de cohortes ordinarias y alternativas. Dos folios fuera SII. No son 44 negativas RSH."
   },
   "2024-S2": {
-    "a": 2958,
+    "a": 2959,
     "b": 4088,
-    "p": 2,
-    "partial": true,
-    "reference": false,
-    "note": "Grupos BD históricos excluyentes por ROL. Máximo por grupo en una fecha; si las sumas no alcanzan el total, se conserva el residuo sin asignar. Incluye filtro de avalúo y RSH canal TGR en A."
-  },
-  "2025-S1": {
-    "a": 4135,
-    "b": 4211,
-    "p": 119,
+    "p": 1,
     "partial": false,
     "reference": false,
-    "note": "DA12 corregido: BD5N + BD9N; BD8N sin coincidencia técnica. Canal BD4N pendiente de separar por RSH."
+    "note": "DA11: 2.951 BD9N acreditados, mínimo 2 BD5N + 6 BD4N_RSH; mínimo 4.088 BD8N/BD4N_RESTO. Los mínimos agotan el universo de 7.048 roles salvo un ROL fuera SII (dos folios)."
+  },
+  "2025-S1": {
+    "a": 2523,
+    "b": 5942,
+    "p": 0,
+    "partial": false,
+    "reference": false,
+    "note": "CE22: partición completa del cruce directo SII 2025-S1 y RSH <=60 por RUT o domicilio: 2.523 con indicio y 5.942 sin coincidencia en CE22. DA12 anterior, con otra normalización, detecta 4.135 candidatos (incluye avalúo), 4.211 BD8N y 119 BD4N. Esta vista muestra solo CE22; no autoriza cobranza de los 5.942 hasta conciliar candidatos DA12 y otras causales."
   },
   "2025-S2": {
     "a": 2464,
@@ -330,15 +330,15 @@
     "note": "CE19: partición BD original por ROL; no reejecución RSH persona. B provisional, pendiente contrastar las nóminas y hallazgos M05 antes de comunicaciones."
   },
   "2026-S2": {
-    "a": 1053,
-    "b": 0,
-    "p": 10662,
+    "a": 1071,
+    "b": 10636,
+    "p": 8,
     "partial": true,
     "reference": false,
-    "note": "CE36B: coincidencia documental Res. 941, una cuota por ROL en el corte. Resto no equivale a ausencia de RSH; faltan integrar otras nóminas y deduplicar alertas."
+    "note": "CE36/CE36B: 1.071 roles únicos en unión de nómina Res941 (1.053) y propuesta julio (27, 9 comunes); 10.636 BD8N sin coincidencia con ambas listas ni BD9N corregida. Carga 2628 no coincide con BD8N. Ocho roles restantes de otros grupos necesitan reconciliar alertas y canal; no se asume cobro correcto. Corte 28-10-2026 solo cuota septiembre. Este es un mínimo técnico, no nueva reejecución RSH."
   }
 };
-  const roleReviewLabels=["A · Potencial exención no aplicada (revisar)","B · Sin coincidencia técnica en el cruce evaluado","P · Pendiente de revisión o consolidación"];
+  const roleReviewLabels=["A · Potencial exención no aplicada (revisar)","B · Sin coincidencia técnica en el cruce evaluado","P · Sin asignación técnica acreditada"];
   const roleReviewColors=["#148878","#3074c5","#9baeb9"];
   function roleReview(x){
     if(periodScale==="semestre"){
@@ -356,7 +356,7 @@
     const b=Math.max(0,x.roles-sem.reduce((n,r,i)=>n+r.roles-s[i].b,0));
     if(a+b>x.roles)return null;
     return {a,b,p:x.roles-a-b,partial:true,reference:s.some(v=>v.reference),
-      note:"Vista anual: mínimos matemáticos de A y B a partir de los semestres, no conteos definitivos por grupo. Gris = roles pendientes de asignación anual. No sumar roles de S1/S2; falta cruzar su unión nominal con precedencia A > P > B."};
+      note:"Vista anual: mínimos matemáticos de A y B a partir de los semestres, no conteos definitivos por grupo. Gris = diferencia hasta el total anual, no una nómina de roles sin cruce. No sumar roles de S1/S2; falta cruzar su unión nominal con precedencia A > P > B."};
   }
   function observationRows(){
     if(periodScale==="semestre")return observation;
@@ -399,7 +399,7 @@
       rows.appendChild(row);
     }
     drawObservationDetail();
-    if(key==="roles")$("ce39-moro-status").textContent=periodScale==="anio"?"Roles únicos anuales · A/B son mínimos de clasificación; gris pendiente de consolidar · no es nómina de comunicación":"Roles únicos por semestre · A/B técnicos; gris pendiente · seleccionar período para ver fuente, calidad y criterio de comunicación";
+    if(key==="roles")$("ce39-moro-status").textContent=periodScale==="anio"?"Roles únicos anuales · A/B son mínimos de clasificación; gris = diferencia de deduplicación, no casos pendientes individuales · no es nómina de comunicación":"Roles únicos por semestre · A/B técnicos; gris pendiente · seleccionar período para ver fuente, calidad y criterio de comunicación";
     else $("ce39-moro-status").textContent="Cartera listada al 28-10-2026 · no equivale a deuda exigible";
   }
   function drawObservationDetail(){
