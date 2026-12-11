@@ -127,8 +127,8 @@
     if(observation.length){
       if(mUnit==="roles"||periodScale==="anio"){drawObservation();return;}
       $("ce39-moro-legend").innerHTML=originalLegend;
-      $("ce39-moro-name").closest(".ce39-moro-detail").hidden=false;
-      $("ce39-moro-status").textContent="12 semestres · cruces técnicos, no exenciones aplicadas ni deuda exigible certificada";
+      $("ce39-moro-name").closest(".ce39-moro-detail").hidden=true;
+      $("ce39-moro-status").textContent="Cruce histórico de cuotas y principal.";
     }
     const rows=$("ce39-moro-rows"),max=Math.max(1,...debt.map(r=>mUnit==="folios"?r.folios:r.saldo_clp));
     rows.replaceChildren();
@@ -155,8 +155,7 @@
       row.onclick=()=>{chosen=p.periodo;drawMoro();};
       rows.appendChild(row);
     }
-    drawMoroDetail();
-    if(observation.length)drawObservationDetail();
+    if(observation.length)drawObservationDetail();else drawMoroDetail();
   }
 
   function drawMoroDetail(){
@@ -233,7 +232,7 @@
       $("ce39-moro-name").closest(".ce39-moro-detail").after(detail);
       observation=records;
       $("ce39-moro-clp").textContent="Principal $";
-      drawMoro();window.__ce39ObservationReady=true;
+      mUnit="roles";setMUnit();drawMoro();window.__ce39ObservationReady=true;
     }catch(e){console.warn("Morosidad roles:",e.message);window.__ce39ObservationReady=false;}
   }
   // Agregados técnicos, no nóminas ni autorizaciones de comunicación.
@@ -399,32 +398,34 @@
       rows.appendChild(row);
     }
     drawObservationDetail();
-    if(key==="roles")$("ce39-moro-status").textContent=periodScale==="anio"?"Roles únicos anuales · A/B son mínimos de clasificación; gris = diferencia de deduplicación, no casos pendientes individuales · no es nómina de comunicación":"Roles únicos por semestre · A/B técnicos; gris pendiente · seleccionar período para ver fuente, calidad y criterio de comunicación";
+    if(key==="roles")$("ce39-moro-status").textContent=periodScale==="anio"?"A/B: mínimos; gris: deduplicación pendiente.":"Selecciona un período.";
     else $("ce39-moro-status").textContent="Cartera listada al 28-10-2026 · no equivale a deuda exigible";
   }
   function drawObservationDetail(){
     const root=$("ce39-observation-detail"),records=observationRows();
     const p=records.find(x=>x.periodo===(periodScale==="anio"?chosenYear:chosen))||records.at(-1);
     if(!root||!p)return;
-    root.replaceChildren(node("h4","",p.periodo+" · composición de la cartera"));
+    root.replaceChildren(node("h4","",p.periodo));
     const cards=node("div","ce39-detail-values");
-    for(const [label,value] of [["ROL prediales identificados",format(p.roles)+(p.parcial?"*":"")],["Folios de cuotas",format(p.folios)],["Principal listado",clp(p.principal)],["Reajustes", "S/I"],["Intereses penales","S/I"],["Multas","S/I"],["Total con recargos","S/I"]]){
-      const card=node("div");card.append(node("small","",label),node("strong","",value));cards.appendChild(card);
-    }
-    root.appendChild(cards);
+    const entries=[["Roles",format(p.roles)+(p.parcial?"*":"")],["Cuotas",format(p.folios)],["Principal",clp(p.principal)]];
     const review=roleReview(p);
-    if(review){
-      const reviewCards=node("div","ce39-detail-values");reviewCards.style.marginTop="10px";
-      [review.a,review.b,review.p].forEach((v,i)=>{
-        const card=node("div");card.style.borderTop="3px solid "+roleReviewColors[i];
-        card.append(node("small","",roleReviewLabels[i]),node("strong","",(review.partial&&i<2?(v===0?"S/I":"≥ "+format(v)):format(v))));reviewCards.appendChild(card);
-      });
-      root.appendChild(reviewCards);
-      root.appendChild(node("p","ce39-subtle",review.note+(review.reference?" Fuente S1 reutilizada como referencia, no acredita vigencia de S2.":"")));
-      root.appendChild(node("p","ce39-subtle","Comunicación propuesta a DAF: A · invitar a actualizar antecedentes y revisar eventual exención. B · invitar a regularizar deuda previa validación de exigibilidad. P · revisión interna antes de contactar. Las cifras son técnicas y no habilitan envíos ni bajas automáticas."));
+    if(mUnit!=="roles"&&periodScale==="semestre"){
+      const r=debt.find(x=>x.periodo===p.periodo),k=mUnit==="folios"?"folios":"saldo_clp",v=mUnit==="folios"?format:clp;
+      if(r)entries.push(["Indicio municipal",v(r.municipal[k])],["Filtro avalúo",v(r.legal[k])],["Resto del cruce",v(r.no_segmentado[k])]);
     }
-    root.appendChild(node("p","ce39-subtle",periodScale==="anio"?(p.roles===null?"Roles anuales sin agregado compatible; S/I no equivale a cero.":"Conteo anual de ROL únicos del consolidado municipal 10-12-2026, conciliado con folios y principal del mismo corte. No sumar roles entre años."+(p.parcial?" *2025 incluye un folio sin ROL identificado.":"")):p.parcial?"*2025-S2: 8.144 ROL identificados; una clave sin ROL en la fuente.":"Cada rol se cuenta una vez dentro del semestre; no equivale a personas ni a roles con cuatro cuotas morosas."));
-    root.appendChild(node("p","ce39-subtle","Corte 28-10-2026 · 26 ventanas de vencimiento de 2021–2026. El saldo listado de este extracto corresponde al principal; faltan agregados de recargos. No es deuda exigible certificada."));
-    const source=node("a","","Fuente agregada de los roles y cartera");source.href="../data/morosidad_cobertura_12_periodos_v1.json";root.appendChild(source);
+    if(review&&mUnit==="roles"){
+      const q=(n)=>review.partial?(n===0?"S/I":"≥ "+format(n)):format(n);
+      entries.push(["Potencial exención · roles",q(review.a)],["Sin indicio · roles",q(review.b)]);
+      if(review.p>0)entries.push([periodScale==="anio"?"Por deduplicar":"Sin asignación",format(review.p)]);
+    }
+    for(const [label,value] of entries){const card=node("div");card.append(node("small","",label),node("strong","",value));cards.appendChild(card);}
+    root.appendChild(cards);
+    const caveats=[];
+    if(review?.reference)caveats.push("SII S1 referencial");
+    if(p.parcial)caveats.push("*Un folio sin ROL");
+    if(periodScale==="anio")caveats.push("A/B: mínimos anuales");
+    else if(review?.partial)caveats.push("A/B: mínimos técnicos");
+    if(p.periodo==="2025-S1")caveats.push("Cruce CE22; diferencias DA12 pendientes");
+    if(caveats.length)root.appendChild(node("p","ce39-subtle",caveats.join(" · ")));
   }
 })();
