@@ -238,7 +238,13 @@
     const years=[...new Set(observation.map(x=>x.periodo.slice(0,4)))];
     return years.map(year=>{
       const rows=observation.filter(x=>x.periodo.startsWith(year+"-"));
-      return {periodo:year,roles:null,folios:rows.reduce((a,x)=>a+x.folios,0),principal:rows.reduce((a,x)=>a+x.principal,0),parcial:false};
+      // Agregado anual del informe municipal "Morosidad_Derechos_de_Aseo_Recoleta.xlsx",
+      // enviado el 10-12-2026; mismo corte y 26 cohortes. No contiene ROL individuales.
+      const annual={"2021":[6647,26417,303002990],"2022":[10599,39615,501077274],"2023":[6675,25993,361291066],"2024":[7472,27815,449710581],"2025":[8763,33152,559056811],"2026":[14425,37846,658790700]};
+      const folios=rows.reduce((a,x)=>a+x.folios,0),principal=rows.reduce((a,x)=>a+x.principal,0);
+      const a=annual[year];
+      const roles=a&&a[1]===folios&&a[2]===principal&&a[0]>=Math.max(...rows.map(x=>x.roles))&&a[0]<=rows.reduce((n,x)=>n+x.roles,0)?a[0]:null;
+      return {periodo:year,roles,folios,principal,parcial:year==="2025"&&roles!==null};
     });
   }
   function drawObservation(){
@@ -268,8 +274,8 @@
       const card=node("div");card.append(node("small","",label),node("strong","",value));cards.appendChild(card);
     }
     root.appendChild(cards);
-    root.appendChild(node("p","ce39-subtle",periodScale==="anio"?"Los roles anuales requieren deduplicar S1 y S2 por ROL. No se suman los conteos semestrales; S/I = dato no acreditado.":p.parcial?"*2025-S2: 8.144 ROL identificados; una clave sin ROL en la fuente.":"Cada rol se cuenta una vez dentro del semestre; no equivale a personas ni a roles con cuatro cuotas morosas."));
-    root.appendChild(node("p","ce39-subtle","Corte 28-10-2026 · 26 ventanas de vencimiento de 2021–2026. El saldo listado de este extracto corresponde al principal; faltan agregados de recargos y deduplicación anual. No es deuda exigible certificada."));
+    root.appendChild(node("p","ce39-subtle",periodScale==="anio"?(p.roles===null?"Roles anuales sin agregado compatible; S/I no equivale a cero.":"Conteo anual de ROL únicos del consolidado municipal 10-12-2026, conciliado con folios y principal del mismo corte. No sumar roles entre años."+(p.parcial?" *2025 incluye un folio sin ROL identificado.":"")):p.parcial?"*2025-S2: 8.144 ROL identificados; una clave sin ROL en la fuente.":"Cada rol se cuenta una vez dentro del semestre; no equivale a personas ni a roles con cuatro cuotas morosas."));
+    root.appendChild(node("p","ce39-subtle","Corte 28-10-2026 · 26 ventanas de vencimiento de 2021–2026. El saldo listado de este extracto corresponde al principal; faltan agregados de recargos. No es deuda exigible certificada."));
     const source=node("a","","Fuente agregada de los roles y cartera");source.href="../data/morosidad_cobertura_12_periodos_v1.json";root.appendChild(source);
   }
 })();
